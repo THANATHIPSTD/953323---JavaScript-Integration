@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>My Cart</title>
+</head>
+
+<body>
+
+<h1>My Cart</h1>
+
+<div>Apple - $30 <button onclick="add(30)">Add</button></div>
+<div>Banana - $20 <button onclick="add(20)">Add</button></div>
+<div>Orange - $25 <button onclick="add(25)">Add</button></div>
+<div>Milk - $45 <button onclick="add(45)">Add</button></div>
+<div>Bread - $35 <button onclick="add(35)">Add</button></div>
+
+<h2>Cart</h2>
+<p>Total:</p>
+<p id="total">$0</p>
+
+<script>
+    let total = 0;
+
+    function add(price) {
+        total += price;
+        document.getElementById("total").innerText = "$" + total;
+        FlutterChannel.postMessage(total.toString());
+    }
+
+    function updateTotalFromFlutter(newTotal) {
+        total = newTotal;
+        document.getElementById("total").innerText = "$" + total;
+    }
+</script>
+
+</body>
+</html>
